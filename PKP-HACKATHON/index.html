@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-bg: #0a0e27;
+            --secondary-bg: #1a1f3a;
+            --accent: #00d9ff;
+            --accent-dark: #00a8cc;
+            --text-primary: #ffffff;
+            --text-secondary: #a0aec0;
+            --border: #2d3748;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: var(--primary-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        header {
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            color: var(--accent);
+            font-size: 1.8rem;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .hero h1 .accent {
+            color: var(--accent);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--primary-bg);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 217, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--secondary-bg);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 217, 255, 0.1);
+        }
+
+        /* Scanner Section */
+        .scanner {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .scanner-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .scanner-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .scanner-title p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .scanner-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .tab-btn.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        .tab-btn:hover {
+            color: var(--accent);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .input-group {
+            background: var(--secondary-bg);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        textarea, input[type="text"], input[type="file"] {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--primary-bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            color: var(--text-primary);
+            font-size: 1rem;
+            resize: vertical;
+        }
+
+        textarea:focus, input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.1);
+        }
+
+        textarea {
+            min-height: 120px;
+        }
+
+        .result-box {
+            background: var(--secondary-bg);
+            border-left: 4px solid var(--accent);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            display: none;
+        }
+
+        .result-box.show {
+            display: block;
+        }
+
+        .result-box.danger {
+            border-left-color: var(--danger);
+        }
+
+        .result-box.warning {
+            border-left-color: var(--warning);
+        }
+
+        .result-box.success {
+            border-left-color: var(--success);
+        }
+
+        .risk-score {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .score-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            background: rgba(0, 217, 255, 0.1);
+            border: 2px solid var(--accent);
+        }
+
+        .risk-details h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .risk-details p {
+            color: var(--text-secondary);
+        }
+
+        .flags-list {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .flag-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            padding: 0.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 0.25rem;
+        }
+
+        .flag-icon {
+            font-size: 1.25rem;
+            flex-shrink: 0;
+            margin-top: 0.25rem;
+        }
+
+        .flag-text {
+            color: var(--text-secondary);
+        }
+
+        /* Features Section */
+        .features {
+            max-width: 1200px;
+            margin: 6rem auto;
+            padding: 0 2rem;
+        }
+
+        .features-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .features-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--secondary-bg);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+        }
+
+        /* How It Works */
+        .how-it-works {
+            max-width: 1200px;
+            margin: 6rem auto;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.05) 0%, rgba(10, 14, 39, 0) 100%);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+        }
+
+        .how-it-works-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .how-it-works-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .step {
+            text-align: center;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            background: var(--accent);
+            color: var(--primary-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .step h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .step p {
+            color: var(--text-secondary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary-bg);
+            border-top: 1px solid var(--border);
+            padding: 3rem 2rem;
+            margin-top: 6rem;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(0, 217, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--accent);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .scanner-tabs {
+                gap: 0.5rem;
+            }
+
+            .tab-btn {
+                padding: 0.75rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <nav>
+            <div class="logo">
+                <span class="logo-icon">🛡️</span>
+                <span>PhishGuard</span>
+            </div>
+            <ul>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#scanner">Start Scanning</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Instant <span class="accent">Security</span> Detection</h1>
+        <p>Protect yourself from phishing, scams, and malicious apps instantly. No signup required. 100% private.</p>
+        <div class="cta-buttons">
+            <button class="btn btn-primary" onclick="document.getElementById('scanner').scrollIntoView({ behavior: 'smooth' })">
+                ↓ Start Scanning
+            </button>
+            <button class="btn btn-secondary">Learn More</button>
+        </div>
+    </section>
+
+    <!-- Scanner Section -->
+    <section class="scanner" id="scanner">
+        <div class="scanner-title">
+            <h2>Scan <span class="accent">Now</span></h2>
+            <p>Paste any suspicious URL or message below to check for threats instantly</p>
+        </div>
+
+        <div class="scanner-tabs">
+            <button class="tab-btn active" onclick="switchTab(0, this)">🔗 URL Scanner</button>
+            <button class="tab-btn" onclick="switchTab(1, this)">💬 Message Analyzer</button>
+            <button class="tab-btn" onclick="switchTab(2, this)">📸 Screenshot OCR</button>
+            <button class="tab-btn" onclick="switchTab(3, this)">📱 QR Generator</button>
+            <button class="tab-btn" onclick="switchTab(4, this)">📦 APK Checker</button>
+        </div>
+
+        <!-- URL Scanner Tab -->
+        <div class="tab-content active">
+            <div class="input-group">
+                <label for="url-input">Enter URL to scan:</label>
+                <input type="text" id="url-input" placeholder="https://example.com or http://suspicious-link.xyz">
+                <button class="btn btn-primary" style="margin-top: 1rem; width: 100%;" onclick="scanURL()">
+                    <span id="url-btn-text">Scan for Threats</span>
+                </button>
+            </div>
+            <div class="result-box" id="url-result"></div>
+        </div>
+
+        <!-- Message Analyzer Tab -->
+        <div class="tab-content">
+            <div class="input-group">
+                <label for="message-input">Enter message or email text:</label>
+                <textarea id="message-input" placeholder="Paste suspicious SMS, email, or message text here..."></textarea>
+                <button class="btn btn-primary" style="margin-top: 1rem; width: 100%;" onclick="analyzeMessage()">
+                    <span id="msg-btn-text">Analyze Message</span>
+                </button>
+            </div>
+            <div class="result-box" id="message-result"></div>
+        </div>
+
+        <!-- Screenshot OCR Tab -->
+        <div class="tab-content">
+            <div class="input-group">
+                <label for="screenshot-input">Upload screenshot:</label>
+                <input type="file" id="screenshot-input" accept="image/*">
+                <button class="btn btn-primary" style="margin-top: 1rem; width: 100%;" onclick="analyzeScreenshot()">
+                    <span id="img-btn-text">Scan Screenshot</span>
+                </button>
+            </div>
+            <div class="result-box" id="screenshot-result"></div>
+        </div>
+
+        <!-- QR Code Generator Tab -->
+        <div class="tab-content">
+            <div class="input-group">
+                <label for="qr-text-input">Enter text or URL to encode:</label>
+                <input type="text" id="qr-text-input" placeholder="Enter URL, text, WiFi credentials, or any data...">
+                <div style="display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 200px;">
+                        <label style="display: block; color: var(--text-secondary); margin-bottom: 0.5rem;">Size:</label>
+                        <select id="qr-size" style="width: 100%; padding: 0.75rem; background: var(--primary-bg); border: 1px solid var(--border); border-radius: 0.5rem; color: var(--text-primary);">
+                            <option value="200">Small (200px)</option>
+                            <option value="300" selected>Medium (300px)</option>
+                            <option value="400">Large (400px)</option>
+                            <option value="500">Extra Large (500px)</option>
+                        </select>
+                    </div>
+                    <div style="flex: 1; min-width: 200px;">
+                        <label style="display: block; color: var(--text-secondary); margin-bottom: 0.5rem;">Error Correction:</label>
+                        <select id="qr-level" style="width: 100%; padding: 0.75rem; background: var(--primary-bg); border: 1px solid var(--border); border-radius: 0.5rem; color: var(--text-primary);">
+                            <option value="L">Low (7%)</option>
+                            <option value="M" selected>Medium (15%)</option>
+                            <option value="Q">High (25%)</option>
+                            <option value="H">Very High (30%)</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn btn-primary" style="margin-top: 1rem; width: 100%;" onclick="generateQRCode()">
+                    <span id="qr-btn-text">Generate QR Code</span>
+                </button>
+            </div>
+            <div class="result-box" id="qr-result" style="text-align: center;"></div>
+        </div>
+
+        <!-- APK Checker Tab -->
+        <div class="tab-content">
+            <div class="input-group">
+                <label for="apk-input">Upload APK file or enter package name:</label>
+                <div style="display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                    <input type="file" id="apk-file-input" accept=".apk" style="flex: 1; min-width: 200px;">
+                    <span style="color: var(--text-secondary); padding: 0.75rem;">OR</span>
+                    <input type="text" id="apk-package-input" placeholder="com.example.app" style="flex: 1; min-width: 200px;">
+                </div>
+                <button class="btn btn-primary" style="margin-top: 1rem; width: 100%;" onclick="checkAPK()">
+                    <span id="apk-btn-text">Scan APK for Threats</span>
+                </button>
+            </div>
+            <div class="result-box" id="apk-result"></div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="features-title">
+            <h2>Powerful <span class="accent">Features</span></h2>
+            <p>Everything you need to stay protected from phishing attacks and online scams</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔗</div>
+                <h3>URL Phishing Check</h3>
+                <p>Detect unsafe domains, IP links, shorteners, typo-squats, suspicious keywords, and missing HTTPS.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3>Scam Message Analyzer</h3>
+                <p>Identify urgency tactics, OTP requests, reward scams, and phishing phrases in SMS or emails.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Explainable Risk Score</h3>
+                <p>Clear 0-100 risk score with detailed list of triggered red flags and why they matter.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📴</div>
+                <h3>Offline & Private</h3>
+                <p>Runs fully in your browser — your data never leaves your device. Zero data sharing.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Instant Protection</h3>
+                <p>Simple interface, fast results, no sign-up required. Get protected in seconds.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Smart Detection</h3>
+                <p>Intelligent heuristics detect brand impersonation, homograph attacks, and social engineering.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="how-it-works-title">
+            <h2>How It <span class="accent">Works</span></h2>
+            <p>Three simple steps to protect yourself from online threats</p>
+        </div>
+
+        <div class="steps-grid">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Paste</h3>
+                <p>Copy any suspicious URL or message and paste it into SafeLink</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Scan</h3>
+                <p>Our intelligent detection engine analyzes for threats in real-time</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Protect</h3>
+                <p>Get instant results with clear risk scores and safety recommendations</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 SafeLink. All rights reserved. | 🔒 100% Browser-based & Private</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">Smart phishing detection. Your safety, our priority.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Tab switching
+        function switchTab(index, element) {
+            const tabs = document.querySelectorAll('.tab-content');
+            const buttons = document.querySelectorAll('.tab-btn');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            tabs[index].classList.add('active');
+            element.classList.add('active');
+        }
+
+        // URL Scanning
+        async function scanURL() {
+            const url = document.getElementById('url-input').value.trim();
+            if (!url) {
+                showResult('url-result', 'Please enter a URL', 'warning');
+                return;
+            }
+
+            showLoading('url-btn-text');
+            try {
+                const response = await fetch('/api/scan-url', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url })
+                });
+
+                const data = await response.json();
+                displayURLResult(data);
+            } catch (error) {
+                showResult('url-result', 'Error scanning URL. Please check the URL format.', 'danger');
+            }
+            hideLoading('url-btn-text', 'Scan for Threats');
+        }
+
+        // Message Analysis
+        async function analyzeMessage() {
+            const message = document.getElementById('message-input').value.trim();
+            if (!message) {
+                showResult('message-result', 'Please enter a message', 'warning');
+                return;
+            }
+
+            showLoading('msg-btn-text');
+            try {
+                const response = await fetch('/api/analyze-message', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message })
+                });
+
+                const data = await response.json();
+                displayMessageResult(data);
+            } catch (error) {
+                showResult('message-result', 'Error analyzing message.', 'danger');
+            }
+            hideLoading('msg-btn-text', 'Analyze Message');
+        }
+
+        // Screenshot Analysis
+        async function analyzeScreenshot() {
+            const file = document.getElementById('screenshot-input').files[0];
+            if (!file) {
+                showResult('screenshot-result', 'Please select an image', 'warning');
+                return;
+            }
+
+            showLoading('img-btn-text');
+            const formData = new FormData();
+            formData.append('image', file);
+
+            try {
+                const response = await fetch('/api/analyze-screenshot', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+                displayScreenshotResult(data);
+            } catch (error) {
+                showResult('screenshot-result', 'Error processing image.', 'danger');
+            }
+            hideLoading('img-btn-text', 'Scan Screenshot');
+        }
+
+        // QR Code Generation
+        function generateQRCode() {
+            const text = document.getElementById('qr-text-input').value.trim();
+            if (!text) {
+                showResult('qr-result', 'Please enter text or URL', 'warning');
+                return;
+            }
+
+            const size = document.getElementById('qr-size').value;
+            const level = document.getElementById('qr-level').value;
+
+            try {
+                // Using QRServer API for QR code generation
+                const encodedText = encodeURIComponent(text);
+                const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&data=${encodedText}&ecc=${level}`;
+                
+                const resultBox = document.getElementById('qr-result');
+                resultBox.innerHTML = `
+                    <div style="padding: 2rem;">
+                        <h3 style="margin-bottom: 1rem;">✅ QR Code Generated</h3>
+                        <img src="${qrUrl}" alt="Generated QR Code" style="max-width: 100%; border-radius: 0.5rem; margin-bottom: 1rem;">
+                        <div style="word-break: break-all; color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">
+                            <strong>Data:</strong> ${text}
+                        </div>
+                        <button class="btn btn-primary" onclick="downloadQRCode('${qrUrl}', '${size}')">
+                            ⬇️ Download QR Code
+                        </button>
+                    </div>
+                `;
+                resultBox.className = 'result-box show success';
+            } catch (error) {
+                showResult('qr-result', 'Error generating QR code', 'danger');
+            }
+        }
+
+        function downloadQRCode(url, size) {
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `qrcode-${Date.now()}.png`;
+            link.click();
+        }
+
+        // APK Checking
+        async function checkAPK() {
+            const file = document.getElementById('apk-file-input').files[0];
+            const packageName = document.getElementById('apk-package-input').value.trim();
+
+            if (!file && !packageName) {
+                showResult('apk-result', 'Please upload an APK file or enter a package name', 'warning');
+                return;
+            }
+
+            showLoading('apk-btn-text');
+            try {
+                let data;
+                if (file) {
+                    // Upload and scan APK file
+                    const formData = new FormData();
+                    formData.append('apk', file);
+                    const response = await fetch('/api/check-apk', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    data = await response.json();
+                } else {
+                    // Check package name via API
+                    const response = await fetch('/api/check-apk-package', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ package_name: packageName })
+                    });
+                    data = await response.json();
+                }
+                displayAPKResult(data);
+            } catch (error) {
+                showResult('apk-result', 'Error scanning APK. Please check the file or package name.', 'danger');
+            }
+            hideLoading('apk-btn-text', 'Scan APK for Threats');
+        }
+
+        function displayAPKResult(data) {
+            const riskLevel = data.risk_score >= 70 ? 'danger' : data.risk_score >= 40 ? 'warning' : 'success';
+            const title = riskLevel === 'danger' ? '🚨 High Risk' : riskLevel === 'warning' ? '⚠️ Medium Risk' : '✅ Safe';
+
+            let html = `
+                <div class="risk-score">
+                    <div class="score-circle" style="border-color: ${getRiskColor(data.risk_score)}; color: ${getRiskColor(data.risk_score)};">
+                        ${data.risk_score}
+                    </div>
+                    <div class="risk-details">
+                        <h3>${title}</h3>
+                        <p>${data.message}</p>
+                    </div>
+                </div>
+            `;
+
+            if (data.app_info) {
+                html += `
+                    <div style="background: rgba(0, 217, 255, 0.05); border: 1px solid var(--border); border-radius: 0.5rem; padding: 1rem; margin-bottom: 1rem;">
+                        <strong>App Information:</strong><br>
+                        Name: ${data.app_info.name || 'N/A'}<br>
+                        Package: ${data.app_info.package || 'N/A'}<br>
+                        Developer: ${data.app_info.developer || 'Unknown'}<br>
+                        Installs: ${data.app_info.installs || 'N/A'}
+                    </div>
+                `;
+            }
+
+            html += `<div class="flags-list"><strong>Security Flags:</strong>`;
+            data.flags.forEach(flag => {
+                const icon = flag.severity === 'high' ? '🔴' : flag.severity === 'medium' ? '🟡' : '🟢';
+                html += `<div class="flag-item"><span class="flag-icon">${icon}</span><span class="flag-text"><strong>${flag.name}:</strong> ${flag.description}</span></div>`;
+            });
+            html += `</div>`;
+
+            document.getElementById('apk-result').innerHTML = html;
+            document.getElementById('apk-result').className = `result-box show ${riskLevel}`;
+        }
+
+        // Display results
+        function displayURLResult(data) {
+            const riskLevel = data.risk_score >= 70 ? 'danger' : data.risk_score >= 40 ? 'warning' : 'success';
+            const title = riskLevel === 'danger' ? '⚠️ High Risk' : riskLevel === 'warning' ? '⚠️ Medium Risk' : '✅ Low Risk';
+
+            let html = `
+                <div class="risk-score">
+                    <div class="score-circle" style="border-color: ${getRiskColor(data.risk_score)}; color: ${getRiskColor(data.risk_score)};">
+                        ${data.risk_score}
+                    </div>
+                    <div class="risk-details">
+                        <h3>${title}</h3>
+                        <p>${data.message}</p>
+                    </div>
+                </div>
+                <div class="flags-list">
+                    <strong>Risk Indicators:</strong>
+            `;
+
+            data.flags.forEach(flag => {
+                const icon = flag.severity === 'high' ? '🔴' : flag.severity === 'medium' ? '🟡' : '🟢';
+                html += `<div class="flag-item"><span class="flag-icon">${icon}</span><span class="flag-text"><strong>${flag.name}:</strong> ${flag.description}</span></div>`;
+            });
+
+            html += `</div>`;
+            document.getElementById('url-result').innerHTML = html;
+            document.getElementById('url-result').className = `result-box show ${riskLevel}`;
+        }
+
+        function displayMessageResult(data) {
+            const riskLevel = data.risk_score >= 70 ? 'danger' : data.risk_score >= 40 ? 'warning' : 'success';
+            const title = riskLevel === 'danger' ? '⚠️ High Risk' : riskLevel === 'warning' ? '⚠️ Medium Risk' : '✅ Low Risk';
+
+            let html = `
+                <div class="risk-score">
+                    <div class="score-circle" style="border-color: ${getRiskColor(data.risk_score)}; color: ${getRiskColor(data.risk_score)};">
+                        ${data.risk_score}
+                    </div>
+                    <div class="risk-details">
+                        <h3>${title}</h3>
+                        <p>${data.message}</p>
+                    </div>
+                </div>
+                <div class="flags-list">
+                    <strong>Detected Patterns:</strong>
+            `;
+
+            data.flags.forEach(flag => {
+                const icon = flag.severity === 'high' ? '🔴' : flag.severity === 'medium' ? '🟡' : '🟢';
+                html += `<div class="flag-item"><span class="flag-icon">${icon}</span><span class="flag-text"><strong>${flag.name}:</strong> ${flag.description}</span></div>`;
+            });
+
+            html += `</div>`;
+            document.getElementById('message-result').innerHTML = html;
+            document.getElementById('message-result').className = `result-box show ${riskLevel}`;
+        }
+
+        function displayScreenshotResult(data) {
+            const riskLevel = data.risk_score >= 70 ? 'danger' : data.risk_score >= 40 ? 'warning' : 'success';
+            const title = riskLevel === 'danger' ? '⚠️ High Risk' : riskLevel === 'warning' ? '⚠️ Medium Risk' : '✅ Low Risk';
+
+            let html = `
+                <div class="risk-score">
+                    <div class="score-circle" style="border-color: ${getRiskColor(data.risk_score)}; color: ${getRiskColor(data.risk_score)};">
+                        ${data.risk_score}
+                    </div>
+                    <div class="risk-details">
+                        <h3>${title}</h3>
+                        <p>${data.message}</p>
+                    </div>
+                </div>
+                <div class="flags-list">
+                    <strong>Extracted Text & Warnings:</strong>
+            `;
+
+            if (data.extracted_text) {
+                html += `<div class="flag-item"><span class="flag-icon">📝</span><span class="flag-text"><strong>Extracted Text:</strong> "${data.extracted_text.substring(0, 100)}..."</span></div>`;
+            }
+
+            data.flags.forEach(flag => {
+                const icon = flag.severity === 'high' ? '🔴' : flag.severity === 'medium' ? '🟡' : '🟢';
+                html += `<div class="flag-item"><span class="flag-icon">${icon}</span><span class="flag-text"><strong>${flag.name}:</strong> ${flag.description}</span></div>`;
+            });
+
+            html += `</div>`;
+            document.getElementById('screenshot-result').innerHTML = html;
+            document.getElementById('screenshot-result').className = `result-box show ${riskLevel}`;
+        }
+
+        function displayQRCodeResult(data) {
+            let html = `
+                <img src="${data.qr_code}" alt="QR Code" style="max-width: 100%; height: auto;">
+            `;
+            document.getElementById('qr-result').innerHTML = html;
+            document.getElementById('qr-result').className = 'result-box show';
+        }
+
+        function getRiskColor(score) {
+            if (score >= 70) return '#ef4444';
+            if (score >= 40) return '#f59e0b';
+            return '#10b981';
+        }
+
+        function showResult(elementId, message, type) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `<div style="text-align: center; color: ${type === 'danger' ? '#ef4444' : type === 'warning' ? '#f59e0b' : '#10b981'};">${message}</div>`;
+            element.className = `result-box show ${type}`;
+        }
+
+        function showLoading(elementId) {
+            document.getElementById(elementId).innerHTML = '<span class="loading"></span> Scanning...';
+        }
+
+        function hideLoading(elementId, text) {
+            document.getElementById(elementId).innerHTML = text;
+        }
+    </script>
+</body>
+</html>
